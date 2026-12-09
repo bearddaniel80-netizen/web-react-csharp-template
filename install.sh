@@ -96,7 +96,8 @@ function usage() {
     echo "-vim: vi alternative"
     echo ""
     echo "IDE"
-    echo "-eclipse: java IDE."
+    echo "-code.server: csharp IDE."
+    echo "-rider: Jet Brains IDE."
     echo ""
     echo "Security Scan"
     echo "-trivy: start security analysis; LITE."
@@ -132,18 +133,10 @@ docker run --rm -it \
   $img_name
 
 }
-function eclipse(){
-  local tool_path=toolbox/eclipse
-  local img_name=toolbox_eclipse
+function code-server(){
+  local tool_path=toolbox/code-server
   
-  docker build -t $img_name $tool_path
-
-docker run --rm -it \
-  -p 127.0.0.1:6080:6080 \
-  -v eclipse-workspace:/home/developer/workspace \
-  -v eclipse-config:/home/developer/.eclipse \
-  $img_name
-
+  docker compose -f $tool_path/docker-compose.yml up
 }
 
 function elk(){
@@ -219,6 +212,18 @@ function postman(){
   local img_name=toolbox_postman
   
   docker-as-desktop $tool_path $img_name
+}
+function rider(){
+  local tool_path=toolbox/rider
+  local img_name=toolbox_rider
+  
+  docker build --build-arg TARGETARCH=arm64 -t $img_name $tool_path
+
+docker run --rm -it \
+  -p 127.0.0.1:6080:6080 \
+  --shm-size=1g \
+  $img_name
+
 }
 function splunk(){
     docker compose --env-file common.env -f toolbox/splunk/docker-compose.yml up
@@ -320,7 +325,7 @@ args=()
 for arg in "$@"; do
   case $arg in
     -code|--code) code ;;
-    -eclipse|--eclipse) eclipse ;;
+    -code.server|--code.server) code-server ;;
     -elk|--elk) elk ;;
     -helix|--helix) helix ;;
     -k8|--k8) kubernetes ;;
@@ -331,6 +336,7 @@ for arg in "$@"; do
     -postman|--postman) postman ;;
     -prod|--prod) prod ;;
     -prometheus|--prometheus) prometheus ;;
+    -rider|--rider) rider ;;
     -splunk|--splunk) splunk ;;
     -sublime|--sublime) sublime ;;
     -swarm|--swarm) swarm ;;
