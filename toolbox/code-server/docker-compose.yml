@@ -1,0 +1,10 @@
+# compose snippet
+services:
+  csharp-ide:
+    build: ./csharp
+    ports:
+      - "8080:8080"
+    environment:
+      PASSWORD: change-me
+#    volumes:
+#      - ./src:/home/coder/project
