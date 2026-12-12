@@ -1,4 +1,4 @@
-# web-csharp-template
+# web-react-csharp-template
 
 ## Description
 A secured api/frontend for the AQL.
